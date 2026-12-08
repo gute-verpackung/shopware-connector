@@ -1,0 +1,17 @@
+{
+  "component/gv-connector-status/index.js": {
+    "file": "assets/index-DD9m6UQs.js",
+    "name": "index",
+    "src": "component/gv-connector-status/index.js",
+    "isDynamicEntry": true
+  },
+  "main.js": {
+    "file": "assets/gv-supplier-connector-DKO5-6SW.js",
+    "name": "gv-supplier-connector",
+    "src": "main.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "component/gv-connector-status/index.js"
+    ]
+  }
+}

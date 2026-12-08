@@ -1,0 +1,6 @@
+/dist/
+/vendor/
+/.phpunit.cache/
+node_modules/
+/src/Resources/app/administration/.tmp/
+/.phpunit.result.cache

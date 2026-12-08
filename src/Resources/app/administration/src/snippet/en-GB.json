@@ -1,0 +1,21 @@
+{
+    "gv-connector": {
+        "hintSaveFirst": "The buttons use the saved configuration – save changes first. The catalogue is synchronised hourly and orders are checked every minute automatically.",
+        "buttonTest": "Test connection",
+        "buttonDryRun": "Dry run sync",
+        "buttonSync": "Synchronise now",
+        "buttonFetch": "Fetch orders now",
+        "connected": "Connected as {name} (supplier number {number}).",
+        "scopes": "Enabled at Gute Verpackung",
+        "scopePrices": "Prices",
+        "scopeStock": "Stock",
+        "scopeOrders": "Orders",
+        "outdated": "Gute Verpackung uses a newer interface – please update the plugin.",
+        "lastSync": "Last sync",
+        "lastFetch": "Last order fetch",
+        "syncSummary": "{products} products sent.",
+        "dryRun": "dry run, nothing changed",
+        "fetchSummary": "{created} created, {rejected} rejected, {errors} errors.",
+        "details": "Show response from Gute Verpackung"
+    }
+}

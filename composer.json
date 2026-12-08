@@ -1,0 +1,40 @@
+{
+    "name": "gute-verpackung/supplier-connector",
+    "description": "Anbindung an Gute Verpackung: Preise und Bestand synchronisieren, Dropshipping-Bestellungen übernehmen, Versand zurückmelden",
+    "version": "1.4.0",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Gute Verpackung GmbH"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.7.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "GuteVerpackung\\SupplierConnector\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GuteVerpackung\\SupplierConnector\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "GuteVerpackung\\SupplierConnector\\GvSupplierConnector",
+        "label": {
+            "de-DE": "Gute Verpackung Connector",
+            "en-GB": "Gute Verpackung Connector"
+        },
+        "description": {
+            "de-DE": "Preise und Bestand an Gute Verpackung übertragen, Dropshipping-Bestellungen automatisch übernehmen und den Versand mit Sendungsnummern zurückmelden.",
+            "en-GB": "Send prices and stock to Gute Verpackung, take over dropshipping orders automatically and report shipments with tracking numbers."
+        },
+        "manufacturerLink": {
+            "de-DE": "https://www.gute-verpackung.de",
+            "en-GB": "https://www.gute-verpackung.de"
+        }
+    }
+}

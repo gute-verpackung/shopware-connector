@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title lang="de-DE">Verbindung zu Gute Verpackung</title>
+        <title lang="en-GB">Connection to Gute Verpackung</title>
+
+        <input-field type="url">
+            <name>endpoint</name>
+            <label lang="de-DE">Adresse</label>
+            <label lang="en-GB">Address</label>
+            <defaultValue>https://www.gute-verpackung.de</defaultValue>
+            <helpText lang="de-DE">Nur https. Unverschlüsselt geht es nur zu localhost oder einem Rechnernamen ohne Punkt (Testumgebung).</helpText>
+            <helpText lang="en-GB">https only. Unencrypted only to localhost or a host name without a dot (test environment).</helpText>
+        </input-field>
+
+        <input-field type="password">
+            <name>apiKey</name>
+            <label lang="de-DE">Schlüssel</label>
+            <label lang="en-GB">Key</label>
+            <helpText lang="de-DE">Bekommen Sie von Gute Verpackung. Beginnt mit gvp_.</helpText>
+            <helpText lang="en-GB">Provided by Gute Verpackung. Starts with gvp_.</helpText>
+        </input-field>
+
+        <component name="gv-connector-status">
+            <name>status</name>
+        </component>
+    </card>
+
+    <card>
+        <title lang="de-DE">Produkte und Preise</title>
+        <title lang="en-GB">Products and prices</title>
+
+        <component name="sw-entity-single-select">
+            <name>productStreamId</name>
+            <entity>product_stream</entity>
+            <label lang="de-DE">Produkte (Dynamische Produktgruppe)</label>
+            <label lang="en-GB">Products (dynamic product group)</label>
+            <helpText lang="de-DE">Nur Produkte aus dieser Gruppe werden übertragen. Anlegen unter Kataloge > Dynamische Produktgruppen – dort lassen sich Kategorie, Hersteller, Eigenschaften oder einzelne Produkte wählen.</helpText>
+            <helpText lang="en-GB">Only products in this group are sent. Create it under Catalogues > Dynamic product groups – category, manufacturer, properties or single products can be chosen there.</helpText>
+        </component>
+
+        <input-field type="single-select">
+            <name>numberSource</name>
+            <label lang="de-DE">Artikelnummer für Gute Verpackung</label>
+            <label lang="en-GB">Article number for Gute Verpackung</label>
+            <defaultValue>productNumber</defaultValue>
+            <options>
+                <option><id>productNumber</id><name lang="de-DE">Produktnummer</name><name lang="en-GB">Product number</name></option>
+                <option><id>ean</id><name lang="de-DE">EAN / GTIN</name><name lang="en-GB">EAN / GTIN</name></option>
+                <option><id>manufacturerNumber</id><name lang="de-DE">Herstellernummer</name><name lang="en-GB">Manufacturer number</name></option>
+                <option><id>customField</id><name lang="de-DE">Zusatzfeld</name><name lang="en-GB">Custom field</name></option>
+            </options>
+            <helpText lang="de-DE">Diese Nummer muss bei Gute Verpackung hinterlegt sein. Unbekannte Nummern werden gemeldet und übersprungen.</helpText>
+            <helpText lang="en-GB">Gute Verpackung must know this number. Unknown numbers are reported and skipped.</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>numberCustomField</name>
+            <label lang="de-DE">Technischer Name des Zusatzfelds</label>
+            <label lang="en-GB">Technical name of the custom field</label>
+            <helpText lang="de-DE">Nur bei "Zusatzfeld", z. B. custom_gv_article_number.</helpText>
+            <helpText lang="en-GB">Only with "custom field", e.g. custom_gv_article_number.</helpText>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>priceSource</name>
+            <label lang="de-DE">Preisbasis</label>
+            <label lang="en-GB">Price basis</label>
+            <defaultValue>default</defaultValue>
+            <options>
+                <option><id>default</id><name lang="de-DE">Standardpreis des Produkts</name><name lang="en-GB">Default product price</name></option>
+                <option><id>rule</id><name lang="de-DE">Preise einer Regel (mit Staffeln)</name><name lang="en-GB">Prices of a rule (with tiers)</name></option>
+            </options>
+            <helpText lang="de-DE">Immer netto. Bei "Regel" werden die Staffeln dieser Regel übertragen; ein Produkt ohne Preise unter der Regel fällt auf den Standardpreis zurück.</helpText>
+            <helpText lang="en-GB">Always net. With "rule" the tiers of that rule are sent; a product without prices under the rule falls back to the default price.</helpText>
+        </input-field>
+
+        <component name="sw-entity-single-select">
+            <name>priceRuleId</name>
+            <entity>rule</entity>
+            <label lang="de-DE">Regel für die Preise</label>
+            <label lang="en-GB">Rule for the prices</label>
+        </component>
+
+        <input-field type="float">
+            <name>discountPercent</name>
+            <label lang="de-DE">Rabatt in %</label>
+            <label lang="en-GB">Discount in %</label>
+            <defaultValue>0</defaultValue>
+            <helpText lang="de-DE">Wird von jedem Preis abgezogen, bevor er übertragen wird.</helpText>
+            <helpText lang="en-GB">Deducted from every price before it is sent.</helpText>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>stockMode</name>
+            <label lang="de-DE">Bestand</label>
+            <label lang="en-GB">Stock</label>
+            <defaultValue>off</defaultValue>
+            <options>
+                <option><id>off</id><name lang="de-DE">Nicht übertragen</name><name lang="en-GB">Do not send</name></option>
+                <option><id>available</id><name lang="de-DE">Verfügbarer Bestand</name><name lang="en-GB">Available stock</name></option>
+                <option><id>flag</id><name lang="de-DE">Nur lieferbar ja/nein</name><name lang="en-GB">Only available yes/no</name></option>
+            </options>
+            <helpText lang="de-DE">"Nur lieferbar" meldet statt der echten Menge den Wert darunter oder 0.</helpText>
+            <helpText lang="en-GB">"Only available" reports the value below or 0 instead of the real quantity.</helpText>
+        </input-field>
+
+        <input-field type="int">
+            <name>stockFlagValue</name>
+            <label lang="de-DE">Gemeldete Menge bei "lieferbar"</label>
+            <label lang="en-GB">Reported quantity when available</label>
+            <defaultValue>100</defaultValue>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>maxPurchaseSource</name>
+            <label lang="de-DE">Maximale Abnahme je Bestellung</label>
+            <label lang="en-GB">Maximum quantity per order</label>
+            <defaultValue>maxPurchase</defaultValue>
+            <options>
+                <option><id>maxPurchase</id><name lang="de-DE">Shopware-Feld "Maximale Abnahme"</name><name lang="en-GB">Shopware field "Maximum order quantity"</name></option>
+                <option><id>customField</id><name lang="de-DE">Zusatzfeld</name><name lang="en-GB">Custom field</name></option>
+                <option><id>property</id><name lang="de-DE">Eigenschaft</name><name lang="en-GB">Property</name></option>
+                <option><id>off</id><name lang="de-DE">Nicht übertragen</name><name lang="en-GB">Do not send</name></option>
+            </options>
+            <helpText lang="de-DE">Wird mit dem Bestand übertragen; Gute Verpackung übernimmt die Grenze in den eigenen Shop. Eine Zahl im Feld genügt, z. B. "500" oder "max. 500 Stück".</helpText>
+            <helpText lang="en-GB">Sent with the stock; Gute Verpackung applies the limit in its own shop. A number in the field is enough, e.g. "500" or "max. 500 pcs".</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>maxPurchaseField</name>
+            <label lang="de-DE">Zusatzfeld bzw. Eigenschaft für die maximale Abnahme</label>
+            <label lang="en-GB">Custom field or property for the maximum quantity</label>
+            <helpText lang="de-DE">Bei "Zusatzfeld" der technische Name (z. B. custom_max_order), bei "Eigenschaft" der Name der Eigenschaftsgruppe (z. B. Maximale Bestellmenge).</helpText>
+            <helpText lang="en-GB">For "custom field" the technical name (e.g. custom_max_order), for "property" the name of the property group (e.g. Maximum order quantity).</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>mediaEnabled</name>
+            <label lang="de-DE">Produktbilder übertragen</label>
+            <label lang="en-GB">Send product images</label>
+            <defaultValue>false</defaultValue>
+            <helpText lang="de-DE">Überträgt beim Abgleich die Adressen Ihrer Produktbilder. Gute Verpackung lädt sie nur für Artikel, bei denen sie das ausdrücklich eingeschaltet hat, und nie über eigene Bilder hinweg. Bitte nur einschalten, wenn Gute Verpackung Ihre Bilder verwenden darf.</helpText>
+            <helpText lang="en-GB">Sends the addresses of your product images with the sync. Gute Verpackung only loads them for items where it has explicitly enabled this, and never over its own images. Only switch on if Gute Verpackung may use your images.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title lang="de-DE">Bestellungen übernehmen</title>
+        <title lang="en-GB">Take over orders</title>
+
+        <input-field type="bool">
+            <name>ordersEnabled</name>
+            <label lang="de-DE">Dropshipping-Bestellungen automatisch übernehmen</label>
+            <label lang="en-GB">Take over dropshipping orders automatically</label>
+            <defaultValue>false</defaultValue>
+            <helpText lang="de-DE">Jede Minute werden neue Bestellungen abgeholt und hier als Bestellung des Kunden unten angelegt, mit der Lieferadresse des Endkunden. Versand mit Sendungsnummer wird automatisch zurückgemeldet.</helpText>
+            <helpText lang="en-GB">New orders are fetched every minute and created here as orders of the customer below, with the end customer's delivery address. Shipment with tracking numbers is reported back automatically.</helpText>
+        </input-field>
+
+        <component name="sw-entity-single-select">
+            <name>orderSalesChannelId</name>
+            <entity>sales_channel</entity>
+            <label lang="de-DE">Verkaufskanal</label>
+            <label lang="en-GB">Sales channel</label>
+        </component>
+
+        <component name="sw-entity-single-select">
+            <name>orderCustomerId</name>
+            <entity>customer</entity>
+            <!-- Kunden haben kein Feld "name" - ohne das bleibt die Liste leer. -->
+            <labelProperty>email</labelProperty>
+            <label lang="de-DE">Kunde "Gute Verpackung" in Ihrem Shop</label>
+            <label lang="en-GB">Customer "Gute Verpackung" in your shop</label>
+            <helpText lang="de-DE">Das Kundenkonto, auf das die Bestellungen laufen. Seine Preise, Rabatte und Zahlungsbedingungen gelten. Angezeigt wird die E-Mail-Adresse; suchen lässt sich auch nach Name, Firma oder Kundennummer.</helpText>
+            <helpText lang="en-GB">The customer account the orders are placed for. Its prices, discounts and payment terms apply.</helpText>
+        </component>
+
+        <component name="sw-entity-single-select">
+            <name>orderPaymentMethodId</name>
+            <entity>payment_method</entity>
+            <label lang="de-DE">Zahlungsart</label>
+            <label lang="en-GB">Payment method</label>
+        </component>
+
+        <component name="sw-entity-single-select">
+            <name>orderShippingMethodId</name>
+            <entity>shipping_method</entity>
+            <label lang="de-DE">Versandart</label>
+            <label lang="en-GB">Shipping method</label>
+        </component>
+    </card>
+</config>

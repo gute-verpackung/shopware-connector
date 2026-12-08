@@ -1,0 +1,21 @@
+{
+    "gv-connector": {
+        "hintSaveFirst": "Die Knöpfe arbeiten mit der gespeicherten Konfiguration – Änderungen vorher speichern. Automatisch wird stündlich abgeglichen und jede Minute nach Bestellungen gesehen.",
+        "buttonTest": "Verbindung testen",
+        "buttonDryRun": "Probelauf Abgleich",
+        "buttonSync": "Jetzt abgleichen",
+        "buttonFetch": "Bestellungen jetzt abholen",
+        "connected": "Verbunden als {name} (Lieferantennummer {number}).",
+        "scopes": "Freigeschaltet bei Gute Verpackung",
+        "scopePrices": "Preise",
+        "scopeStock": "Bestand",
+        "scopeOrders": "Bestellungen",
+        "outdated": "Gute Verpackung nutzt eine neuere Schnittstelle – bitte das Plugin aktualisieren.",
+        "lastSync": "Letzter Abgleich",
+        "lastFetch": "Letzter Bestellabruf",
+        "syncSummary": "{products} Produkte übertragen.",
+        "dryRun": "Probelauf, nichts geändert",
+        "fetchSummary": "{created} angelegt, {rejected} abgelehnt, {errors} Fehler.",
+        "details": "Antwort von Gute Verpackung anzeigen"
+    }
+}

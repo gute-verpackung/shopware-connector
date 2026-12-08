@@ -1,0 +1,62 @@
+<div class="gv-connector-status">
+    <p>{{ $t('gv-connector.hintSaveFirst') }}</p>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0;">
+        <mt-button variant="secondary" :is-loading="busy === 'test'" @click="run('test')">
+            {{ $t('gv-connector.buttonTest') }}
+        </mt-button>
+        <mt-button variant="secondary" :is-loading="busy === 'sync'" @click="run('sync', { dryRun: true })">
+            {{ $t('gv-connector.buttonDryRun') }}
+        </mt-button>
+        <mt-button variant="primary" :is-loading="busy === 'sync'" @click="run('sync')">
+            {{ $t('gv-connector.buttonSync') }}
+        </mt-button>
+        <mt-button variant="secondary" :is-loading="busy === 'fetch'" @click="run('fetch')">
+            {{ $t('gv-connector.buttonFetch') }}
+        </mt-button>
+    </div>
+
+    <mt-banner v-if="ping" :variant="ping.ok ? 'positive' : 'critical'">
+        <template v-if="ping.ok">
+            {{ $t('gv-connector.connected', { name: ping.ping.name, number: ping.ping.supplierNumber || '–' }) }}<br>
+            {{ $t('gv-connector.scopes') }}:
+            {{ $t('gv-connector.scopePrices') }} {{ ping.ping.scopes.prices ? '✓' : '✗' }} ·
+            {{ $t('gv-connector.scopeStock') }} {{ ping.ping.scopes.stock ? '✓' : '✗' }} ·
+            {{ $t('gv-connector.scopeOrders') }} {{ ping.ping.scopes.orders ? '✓' : '✗' }}
+            <template v-if="ping.outdated"><br>{{ $t('gv-connector.outdated') }}</template>
+        </template>
+        <template v-else>
+            {{ ping.error }}
+        </template>
+    </mt-banner>
+
+    <template v-if="status && status.lastSync">
+        <h4 style="margin-top: 16px;">{{ $t('gv-connector.lastSync') }} – {{ new Date(status.lastSync.at).toLocaleString() }}</h4>
+        <mt-banner :variant="stateVariant(status.lastSync.state)">
+            <template v-if="status.lastSync.error">{{ status.lastSync.error }}</template>
+            <template v-else>
+                {{ $t('gv-connector.syncSummary', { products: status.lastSync.products || 0 }) }}
+                <template v-if="status.lastSync.dryRun"> ({{ $t('gv-connector.dryRun') }})</template>
+            </template>
+        </mt-banner>
+        <details>
+            <summary>{{ $t('gv-connector.details') }}</summary>
+            <pre style="white-space: pre-wrap; font-size: 12px;">{{ pretty(status.lastSync) }}</pre>
+        </details>
+    </template>
+
+    <template v-if="status && status.lastFetch">
+        <h4 style="margin-top: 16px;">{{ $t('gv-connector.lastFetch') }} – {{ new Date(status.lastFetch.at).toLocaleString() }}</h4>
+        <mt-banner :variant="stateVariant(status.lastFetch.state)">
+            {{ $t('gv-connector.fetchSummary', {
+                created: (status.lastFetch.created || []).length,
+                rejected: (status.lastFetch.rejected || []).length,
+                errors: (status.lastFetch.errors || []).length,
+            }) }}
+        </mt-banner>
+        <details>
+            <summary>{{ $t('gv-connector.details') }}</summary>
+            <pre style="white-space: pre-wrap; font-size: 12px;">{{ pretty(status.lastFetch) }}</pre>
+        </details>
+    </template>
+</div>

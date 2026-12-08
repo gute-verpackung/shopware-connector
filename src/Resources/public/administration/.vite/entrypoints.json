@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/gvsupplierconnector/administration/",
+  "entryPoints": {
+    "gv-supplier-connector": {
+      "css": [],
+      "dynamic": [
+        "/bundles/gvsupplierconnector/administration/assets/index-DD9m6UQs.js"
+      ],
+      "js": [
+        "/bundles/gvsupplierconnector/administration/assets/gv-supplier-connector-DKO5-6SW.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}
