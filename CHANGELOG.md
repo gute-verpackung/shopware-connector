@@ -2,6 +2,13 @@
 
 All notable changes to this plugin. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-10
+
+### Added
+- Invoices, credit notes and cancellation invoices you create for an order from Gute Verpackung are sent automatically, as your shop stores them (PDF, ZUGFeRD or XRechnung). They go out through the same outbox as shipment notices, so a short outage at Gute Verpackung loses nothing.
+- New setting "Send invoices and credit notes to Gute Verpackung" (on by default). Switch it off if you prefer to send invoices by email.
+- Calls to Gute Verpackung identify themselves as `GvSupplierConnector/1.5.0 Shopware/<version>`, so Gute Verpackung can tell when an update is due.
+
 ## [1.4.0] - 2026-12-08
 
 ### Changed

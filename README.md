@@ -6,6 +6,7 @@ Plugin für Shopware 6.7 (ab 6.7.13). Es verbindet Ihren Shop mit Gute Verpackun
 - **Produktbilder** (optional, Einstellung „Produktbilder übertragen“): Gute Verpackung übernimmt sie nur für ausdrücklich freigegebene Artikel
 - **Dropshipping-Bestellungen** von Gute Verpackung werden jede Minute abgeholt und bei Ihnen als normale Bestellung angelegt, mit der Lieferadresse des Endkunden
 - **Versand** samt Sendungsnummer meldet das Plugin automatisch zurück, sobald Sie die Lieferung auf „Versendet" setzen
+- **Rechnungen und Gutschriften** zu Bestellungen von Gute Verpackung überträgt das Plugin automatisch (abschaltbar in der Konfiguration)
 
 Ihr Shop muss dafür nicht von außen erreichbar sein. Das Plugin ruft Gute Verpackung auf, nicht umgekehrt.
 
@@ -55,7 +56,7 @@ phpstan analyse               # Level 8 wie der Shopware-Core
 php-cs-fixer check            # Codestil von shopware/shopware
 ```
 
-- Aufbau: `Api` (Client der Gute-Verpackung-Schnittstelle, Admin-Aktionen), `Config` (typisierte Plugin-Konfiguration), `Sync` (Preise, Bestand, Bilder), `Order` (Bestellungen abholen und anlegen), `Shipment` (Versandmeldungen über eine Outbox), `ScheduledTask`, `Command`
+- Aufbau: `Api` (Client der Gute-Verpackung-Schnittstelle, Admin-Aktionen), `Config` (typisierte Plugin-Konfiguration), `Sync` (Preise, Bestand, Bilder), `Order` (Bestellungen abholen und anlegen), `Shipment` (Versandmeldungen und Belege über eine Outbox), `ScheduledTask`, `Command`
 - Admin-Assets werden vorab mit dem Vite-Build einer Shopware-6.7-Installation gebaut und liegen in `src/Resources/public`
 - Paket: `shopware-cli extension zip . --disable-git --output-directory dist`
 - Schnittstelle: `https://www.gute-verpackung.de/api/gv-supplier/*`, API-Version 1 (`ConnectorClient::API_VERSION`)

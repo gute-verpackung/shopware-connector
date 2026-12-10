@@ -10,6 +10,7 @@ final readonly class OutboxEntry
         public ?string $orderId,
         public ?string $shippedAt,
         public int $attempts,
+        public ?string $documentId = null,
     ) {
     }
 
@@ -27,6 +28,7 @@ final readonly class OutboxEntry
             isset($payload['orderId']) ? (string) $payload['orderId'] : null,
             isset($payload['shippedAt']) ? (string) $payload['shippedAt'] : null,
             (int) $row['attempts'],
+            isset($payload['documentId']) ? (string) $payload['documentId'] : null,
         );
     }
 }

@@ -21,6 +21,7 @@ final class ConnectorException extends HttpException
     public const NO_PRODUCT_STREAM = 'GV_CONNECTOR__NO_PRODUCT_STREAM';
     public const UNREACHABLE = 'GV_CONNECTOR__UNREACHABLE';
     public const REQUEST_FAILED = 'GV_CONNECTOR__REQUEST_FAILED';
+    public const DOCUMENT_UNAVAILABLE = 'GV_CONNECTOR__DOCUMENT_UNAVAILABLE';
 
     public static function missingApiKey(): self
     {
@@ -59,5 +60,10 @@ final class ConnectorException extends HttpException
             self::REQUEST_FAILED,
             $remoteMessage ?? \sprintf('Antwort %d', $status),
         );
+    }
+
+    public static function documentUnavailable(string $documentId, string $reason): self
+    {
+        return new self(Response::HTTP_BAD_REQUEST, self::DOCUMENT_UNAVAILABLE, \sprintf('Beleg %s nicht lesbar: %s', $documentId, $reason));
     }
 }

@@ -13,6 +13,7 @@ use GuteVerpackung\SupplierConnector\ScheduledTask\FetchOrdersTask;
 use GuteVerpackung\SupplierConnector\ScheduledTask\FetchOrdersTaskHandler;
 use GuteVerpackung\SupplierConnector\ScheduledTask\SyncCatalogTask;
 use GuteVerpackung\SupplierConnector\ScheduledTask\SyncCatalogTaskHandler;
+use GuteVerpackung\SupplierConnector\Shipment\DocumentSubscriber;
 use GuteVerpackung\SupplierConnector\Shipment\OutboxSender;
 use GuteVerpackung\SupplierConnector\Shipment\ShipmentOutbox;
 use GuteVerpackung\SupplierConnector\Shipment\ShipmentSubscriber;
@@ -22,6 +23,7 @@ use GuteVerpackung\SupplierConnector\Sync\CatalogSync;
 use GuteVerpackung\SupplierConnector\Sync\ProductNumberResolver;
 use Shopware\Core\Checkout\Cart\LineItemFactoryRegistry;
 use Shopware\Core\Checkout\Cart\SalesChannel\CartService;
+use Shopware\Core\Checkout\Document\Service\DocumentGenerator;
 use Shopware\Core\Content\ProductStream\Service\ProductStreamBuilder;
 use Shopware\Core\System\SalesChannel\Context\SalesChannelContextPersister;
 use Shopware\Core\System\SalesChannel\Context\SalesChannelContextService;
@@ -129,7 +131,17 @@ return static function (ContainerConfigurator $container): void {
             service(ShipmentOutbox::class),
             service(ConnectorClient::class),
             service(Connection::class),
+            service(DocumentGenerator::class),
         ]);
+
+    $services->set(DocumentSubscriber::class)
+        ->args([
+            service(OrderLinkPersister::class),
+            service(ShipmentOutbox::class),
+            service(ConnectorSettings::class),
+            service(Connection::class),
+        ])
+        ->tag('kernel.event_subscriber');
 
     $services->set(ShipmentSubscriber::class)
         ->args([

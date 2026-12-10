@@ -44,6 +44,23 @@ final readonly class ShipmentOutbox
     }
 
     /**
+     * Rechnung, Gutschrift oder Storno zum Senden vormerken; der Sender liest die Datei beim Senden.
+     */
+    public function enqueueDocument(string $remoteOrderId, string $orderId, string $documentId): void
+    {
+        $now = new \DateTimeImmutable();
+
+        $this->connection->insert('gvc_outbox', [
+            'id' => Uuid::randomBytes(),
+            'remote_order_id' => $remoteOrderId,
+            'payload' => json_encode(['orderId' => $orderId, 'documentId' => $documentId], \JSON_THROW_ON_ERROR),
+            'attempts' => 0,
+            'next_attempt_at' => $now->format(Defaults::STORAGE_DATE_TIME_FORMAT),
+            'created_at' => $now->format(Defaults::STORAGE_DATE_TIME_FORMAT),
+        ]);
+    }
+
+    /**
      * @return list<OutboxEntry> die aeltesten faelligen Meldungen
      */
     public function due(int $limit): array

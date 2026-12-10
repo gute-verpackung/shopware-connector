@@ -94,6 +94,15 @@ final readonly class ConnectorSettings
         return (bool) $this->systemConfig->get(self::CONFIG_PREFIX . 'mediaEnabled');
     }
 
+    /**
+     * Rechnungen und Gutschriften zu Bestellungen von Gute Verpackung senden; nur ausdruecklich aus = aus.
+     */
+    public function invoicesEnabled(): bool
+    {
+        // auch "false"/"0" als Text (z. B. per Konsole ohne --json gesetzt) zaehlt als aus
+        return !\in_array($this->systemConfig->get(self::CONFIG_PREFIX . 'invoicesEnabled'), [false, 0, '0', 'false'], true);
+    }
+
     public function ordersEnabled(): bool
     {
         return (bool) $this->systemConfig->get(self::CONFIG_PREFIX . 'ordersEnabled');

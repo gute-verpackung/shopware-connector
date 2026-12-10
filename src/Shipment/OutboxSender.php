@@ -5,7 +5,9 @@ namespace GuteVerpackung\SupplierConnector\Shipment;
 use Doctrine\DBAL\Connection;
 use GuteVerpackung\SupplierConnector\Api\ConnectorClient;
 use GuteVerpackung\SupplierConnector\Api\ConnectorException;
+use Shopware\Core\Checkout\Document\Service\DocumentGenerator;
 use Shopware\Core\Defaults;
+use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\Uuid\Uuid;
 
 /**
@@ -20,6 +22,7 @@ final readonly class OutboxSender
         private ShipmentOutbox $outbox,
         private ConnectorClient $client,
         private Connection $connection,
+        private ?DocumentGenerator $documents = null,
     ) {
     }
 
@@ -35,6 +38,13 @@ final readonly class OutboxSender
             $orderId = $entry->orderId !== null && Uuid::isValid($entry->orderId) ? $entry->orderId : null;
 
             try {
+                if ($entry->documentId !== null) {
+                    $this->sendDocument($entry->documentId);
+                    $this->outbox->markSent($entry);
+                    ++$sent;
+                    continue;
+                }
+
                 $this->client->shipment($entry->remoteOrderId, [
                     'trackingCodes' => $orderId !== null ? $this->trackingCodes($orderId) : [],
                     'carrier' => $orderId !== null ? $this->carrier($orderId) : null,
@@ -50,6 +60,24 @@ final readonly class OutboxSender
         }
 
         return ['sent' => $sent, 'failed' => $failed];
+    }
+
+    /**
+     * Beleg so, wie der Shop ihn ablegt (PDF, ZUGFeRD im PDF oder XML), an Gute Verpackung.
+     */
+    private function sendDocument(string $documentId): void
+    {
+        try {
+            $document = $this->documents?->readDocument($documentId, Context::createDefaultContext(), '', null);
+        } catch (\Throwable $exception) {
+            throw ConnectorException::documentUnavailable($documentId, $exception->getMessage());
+        }
+
+        if ($document === null || $document->getContent() === '') {
+            throw ConnectorException::documentUnavailable($documentId, 'leer');
+        }
+
+        $this->client->invoice($document->getContent(), $document->getName());
     }
 
     /**

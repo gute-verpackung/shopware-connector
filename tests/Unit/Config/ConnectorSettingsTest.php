@@ -62,6 +62,15 @@ final class ConnectorSettingsTest extends TestCase
         static::assertSame(MaxPurchaseSource::MaxPurchase, $settings->maxPurchaseSource());
     }
 
+    public function testInvoicesAreSentUnlessSwitchedOff(): void
+    {
+        static::assertTrue((new ConnectorSettings(new StaticSystemConfigService()))->invoicesEnabled());
+        foreach ([false, 'false', '0', 0] as $off) {
+            static::assertFalse((new ConnectorSettings(new StaticSystemConfigService(['GvSupplierConnector.config.invoicesEnabled' => $off])))->invoicesEnabled());
+        }
+        static::assertTrue((new ConnectorSettings(new StaticSystemConfigService(['GvSupplierConnector.config.invoicesEnabled' => true])))->invoicesEnabled());
+    }
+
     public function testRunStatusIsStoredOutsideThePluginConfiguration(): void
     {
         $config = new StaticSystemConfigService();

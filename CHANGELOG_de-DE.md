@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Plugin. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.5.0] - 2026-12-10
+
+### Hinzugefügt
+- Rechnungen, Gutschriften und Stornorechnungen, die Sie zu einer Bestellung von Gute Verpackung erstellen, werden automatisch übertragen, so wie Ihr Shop sie ablegt (PDF, ZUGFeRD oder XRechnung). Sie laufen über dieselbe Outbox wie die Versandmeldungen; eine kurze Störung bei Gute Verpackung verliert also nichts.
+- Neue Einstellung „Rechnungen und Gutschriften an Gute Verpackung senden“ (standardmäßig an). Ausschalten, wenn Sie Rechnungen lieber per E-Mail schicken.
+- Aufrufe bei Gute Verpackung nennen sich `GvSupplierConnector/1.5.0 Shopware/<Version>`, damit Gute Verpackung erkennt, wann ein Update fällig ist.
+
 ## [1.4.0] - 2026-12-08
 
 ### Geändert

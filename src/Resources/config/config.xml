@@ -160,6 +160,15 @@
             <helpText lang="en-GB">New orders are fetched every minute and created here as orders of the customer below, with the end customer's delivery address. Shipment with tracking numbers is reported back automatically.</helpText>
         </input-field>
 
+        <input-field type="bool">
+            <name>invoicesEnabled</name>
+            <label lang="de-DE">Rechnungen und Gutschriften an Gute Verpackung senden</label>
+            <label lang="en-GB">Send invoices and credit notes to Gute Verpackung</label>
+            <defaultValue>true</defaultValue>
+            <helpText lang="de-DE">Erstellen Sie zu einer Bestellung von Gute Verpackung eine Rechnung, Gutschrift oder Stornorechnung, wird sie automatisch übertragen, so wie Ihr Shop sie ablegt (PDF, ZUGFeRD oder XRechnung). Ausschalten, wenn Sie Rechnungen lieber per E-Mail schicken.</helpText>
+            <helpText lang="en-GB">When you create an invoice, credit note or cancellation invoice for an order from Gute Verpackung, it is transferred automatically as stored by your shop (PDF, ZUGFeRD or XRechnung). Switch off if you prefer to send invoices by email.</helpText>
+        </input-field>
+
         <component name="sw-entity-single-select">
             <name>orderSalesChannelId</name>
             <entity>sales_channel</entity>

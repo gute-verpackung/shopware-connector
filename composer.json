@@ -1,7 +1,7 @@
 {
     "name": "gute-verpackung/supplier-connector",
     "description": "Anbindung an Gute Verpackung: Preise und Bestand synchronisieren, Dropshipping-Bestellungen übernehmen, Versand zurückmelden",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "type": "shopware-platform-plugin",
     "license": "proprietary",
     "authors": [

@@ -27,6 +27,19 @@ final class ConnectorClientTest extends TestCase
      */
     private array $requests = [];
 
+    public function testInvoiceSendsTheFileRaw(): void
+    {
+        $this->client(['id' => 'x', 'state' => 'received'])->invoice('%PDF-1.7 test', 'RE-1001.pdf');
+
+        static::assertSame('POST', $this->requests[0]['method']);
+        static::assertSame('https://gv.example/api/gv-supplier/invoices', $this->requests[0]['url']);
+        static::assertContains('X-File-Name: RE-1001.pdf', $this->requests[0]['headers']);
+        static::assertContains('Authorization: Bearer gvp_test', $this->requests[0]['headers']);
+        static::assertSame('%PDF-1.7 test', $this->requests[0]['body']);
+        static::assertContains('User-Agent: ' . ConnectorClient::userAgent(), $this->requests[0]['headers']);
+        static::assertMatchesRegularExpression('#^GvSupplierConnector/1\.5\.0 Shopware/#', ConnectorClient::userAgent());
+    }
+
     public function testPingSendsTheBearerKey(): void
     {
         $ping = $this->client(['apiVersion' => 1, 'name' => 'Lieferant'])->ping();

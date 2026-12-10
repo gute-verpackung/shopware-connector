@@ -26,6 +26,11 @@ final readonly class ConnectorClient
      */
     public const API_VERSION = 1;
 
+    /**
+     * Steht im User-Agent, damit Gute Verpackung sieht, welche Plugin-Version anruft (Hinweis "Plugin aktualisieren").
+     */
+    public const VERSION = '1.5.0';
+
     private const BASE_PATH = '/api/gv-supplier';
 
     private const TIMEOUT_SECONDS = 60;
@@ -125,6 +130,24 @@ final readonly class ConnectorClient
     }
 
     /**
+     * Rechnung oder Gutschrift als Datei (PDF oder XML); Gute Verpackung liest E-Rechnungen selbst aus.
+     *
+     * @return array<string, mixed>
+     */
+    public function invoice(string $content, string $fileName): array
+    {
+        return $this->request(Request::METHOD_POST, '/invoices', null, ['body' => $content, 'headers' => ['X-File-Name' => $fileName]]);
+    }
+
+    public static function userAgent(): string
+    {
+        $shopware = class_exists(\Composer\InstalledVersions::class) && \Composer\InstalledVersions::isInstalled('shopware/core')
+            ? (string) \Composer\InstalledVersions::getPrettyVersion('shopware/core') : 'unknown';
+
+        return 'GvSupplierConnector/' . self::VERSION . ' Shopware/' . ltrim($shopware, 'v');
+    }
+
+    /**
      * Die Gegenseite bekommt immer die ganze Liste in einem Aufruf.
      *
      * @param list<PriceRow>|list<StockRow>|list<MediaRow> $rows
@@ -143,10 +166,11 @@ final readonly class ConnectorClient
 
     /**
      * @param array<string, mixed>|null $body
+     * @param array{body?: string, headers?: array<string, string>} $raw
      *
      * @return array<string, mixed>
      */
-    private function request(string $method, string $path, ?array $body = null): array
+    private function request(string $method, string $path, ?array $body = null, array $raw = []): array
     {
         $apiKey = $this->settings->apiKey();
         $endpoint = $this->settings->endpoint();
@@ -160,12 +184,18 @@ final readonly class ConnectorClient
         }
 
         $options = [
-            'headers' => ['Authorization' => 'Bearer ' . $apiKey, 'Accept' => 'application/json'],
+            'headers' => ['Authorization' => 'Bearer ' . $apiKey, 'Accept' => 'application/json', 'User-Agent' => self::userAgent()],
             'timeout' => self::TIMEOUT_SECONDS,
         ];
 
         if ($body !== null) {
             $options['json'] = $body;
+        }
+
+        // Datei statt JSON: Rohdaten mit eigenen Kopfzeilen
+        if (isset($raw['body'])) {
+            $options['body'] = $raw['body'];
+            $options['headers'] += $raw['headers'] ?? [];
         }
 
         try {
